@@ -89,7 +89,23 @@ main>section>h2:first-child{margin-top:8px}
  .vault-nav-toggle{min-width:106px;min-height:52px;border-radius:16px}
  .vault-nav-panel{width:min(300px,calc(100vw - 20px - env(safe-area-inset-left,0px)))}
 }
-</style><script src="https://accounts.google.com/gsi/client" async defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script></head><body><header><div><h1>     Bourbon Vault <small>v7.1</small></h1><p>Collection · Valuations · Tasting Journal</p></div></header><main><section id="home"><div class="hero" role="img" aria-label="Amber bourbon bottle and whiskey glass beside oak barrels"><div class="hero-caption"><strong>Your Bourbon Vault</strong><span>Know your collection. Enjoy the journey.</span></div></div><h2 class="dashboard-heading">Collection overview</h2><div class="dash-row dash-two gap-after"><div class="card dash-card">Owned bottles<div id="count" class="metric">0</div></div><div class="card dash-card">Secondary total<div id="secondaryTotal" class="metric">0</div></div></div><div class="dash-row dash-three gap-after"><div class="card dash-card">Barrel<div id="barrelValue" class="metric">0</div></div><div class="card dash-card">Cabinet<div id="cabinetValue" class="metric">0</div></div><div class="card dash-card">Open<div id="openValue" class="metric">0</div></div></div><div class="dash-row dash-two"><div class="card dash-card">Total MSRP<div id="msrpTotal" class="metric">0</div></div><div class="card dash-card">Estimated value<div id="total" class="metric">0</div></div></div><div class="dash-row dash-two gap-after"><div class="card dash-card">Secondary premium<div id="premiumTotal" class="metric">0</div></div><div class="card dash-card">Premium %<div id="premiumPercent" class="metric">0</div></div></div><div class="dash-row dash-two"><div class="card dash-card">MSRP coverage<div id="msrpCoverage" class="metric">0</div></div><div class="card dash-card">Unpriced entries<div id="missing" class="metric">0</div></div></div><div id="cost" hidden></div><div class="notice valuation-note">Valuation priority: your override     secondary estimate     retail price. Values are estimates, not appraisals.</div><p class="muted" id="valuationNote"></p><div class="row"><button onclick="snapshot()">Save Snapshot</button><button class="alt" onclick="tab('pricing')">Update Prices</button></div><h2>Top 10 most valuable bottles</h2><div id="top"></div><h2>Location breakdown</h2><div id="locationBreakdown"></div></section><section id="collection" hidden><h2>Your bottles</h2><div class="row"><button onclick="openBulkLocationEditor()">Bulk Edit Locations</button></div><input id="query" placeholder="Search bottle or location" oninput="render()"><label>Filter by location</label><select id="locationFilter" onchange="render()"><option value="">All locations</option></select><div id="list"></div></section><section id="bulkLocations" hidden>
+
+/* Separate Bulk Price Editor. Location Editor styling and behavior are unchanged. */
+.price-table{min-width:760px}
+.price-table input[type=number]{width:130px;max-width:100%;padding:9px}
+.price-table .price-current{font-weight:600;white-space:nowrap}
+.price-table .price-edit{display:flex;flex-direction:column;gap:5px}
+.price-table .price-edit small{color:#d5bba0}
+.price-bulk-controls{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin:14px 0}
+.price-bulk-controls label{margin:0;flex:1 1 145px}
+.price-bulk-controls input,.price-bulk-controls select{margin-top:7px}
+.price-bulk-controls button{flex:0 0 auto}
+.vault-nav-panel nav .vault-nav-group{border-radius:10px}
+.vault-nav-panel nav .vault-nav-submenu{padding:4px 0 6px 13px;margin-left:12px;border-left:2px solid #a37242;display:grid;gap:4px}
+.vault-nav-panel nav .vault-nav-submenu[hidden]{display:none!important}
+.vault-nav-panel nav #vaultBulkToggle[aria-expanded="true"]{background:#3f2c1f;border-color:#795339}
+@media(max-width:640px){.price-bulk-controls label{flex:1 1 145px}}
+</style><script src="https://accounts.google.com/gsi/client" async defer></script><script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script></head><body><header><div><h1>     Bourbon Vault <small>v7.1</small></h1><p>Collection · Valuations · Tasting Journal</p></div></header><main><section id="home"><div class="hero" role="img" aria-label="Amber bourbon bottle and whiskey glass beside oak barrels"><div class="hero-caption"><strong>Your Bourbon Vault</strong><span>Know your collection. Enjoy the journey.</span></div></div><h2 class="dashboard-heading">Collection overview</h2><div class="dash-row dash-two gap-after"><div class="card dash-card">Owned bottles<div id="count" class="metric">0</div></div><div class="card dash-card">Secondary total<div id="secondaryTotal" class="metric">0</div></div></div><div class="dash-row dash-three gap-after"><div class="card dash-card">Barrel<div id="barrelValue" class="metric">0</div></div><div class="card dash-card">Cabinet<div id="cabinetValue" class="metric">0</div></div><div class="card dash-card">Open<div id="openValue" class="metric">0</div></div></div><div class="dash-row dash-two"><div class="card dash-card">Total MSRP<div id="msrpTotal" class="metric">0</div></div><div class="card dash-card">Estimated value<div id="total" class="metric">0</div></div></div><div class="dash-row dash-two gap-after"><div class="card dash-card">Secondary premium<div id="premiumTotal" class="metric">0</div></div><div class="card dash-card">Premium %<div id="premiumPercent" class="metric">0</div></div></div><div class="dash-row dash-two"><div class="card dash-card">MSRP coverage<div id="msrpCoverage" class="metric">0</div></div><div class="card dash-card">Unpriced entries<div id="missing" class="metric">0</div></div></div><div id="cost" hidden></div><div class="notice valuation-note">Valuation priority: your override     secondary estimate     retail price. Values are estimates, not appraisals.</div><p class="muted" id="valuationNote"></p><div class="row"><button onclick="snapshot()">Save Snapshot</button><button class="alt" onclick="tab('pricing')">Update Prices</button></div><h2>Top 10 most valuable bottles</h2><div id="top"></div><h2>Location breakdown</h2><div id="locationBreakdown"></div></section><section id="collection" hidden><h2>Your bottles</h2><div class="row"><button onclick="openBulkLocationEditor()">Bulk Location Editor</button></div><input id="query" placeholder="Search bottle or location" oninput="render()"><label>Filter by location</label><select id="locationFilter" onchange="render()"><option value="">All locations</option></select><div id="list"></div></section><section id="bulkLocations" hidden>
 <h2>Bulk Location Editor</h2>
 <p>Edit individual locations in the table or select multiple bottles and apply the same location. Only the location field will be saved.</p>
 <div class="bulk-toolbar"><label>Search bottles<input id="bulkSearch" type="search" placeholder="Brand, name, year, location…" oninput="renderBulkEditor()"></label>
@@ -106,6 +122,25 @@ main>section>h2:first-child{margin-top:8px}
 <div class="bulk-table-wrap"><table class="bulk-table"><thead><tr><th>Bottle</th><th>From</th><th>To</th></tr></thead><tbody id="bulkPreviewRows"></tbody></table></div>
 <p>These changes will save locally and be queued for Google Drive synchronization when connected. Existing Drive conflict protections still apply.</p>
 <div class="row"><button onclick="bulkSave()">Save location changes</button><button class="alt" onclick="bulkPreviewOpen=false;renderBulkEditor()">Continue editing</button></div></div>
+</section>
+<section id="bulkPrices" hidden>
+<h2>Bulk Price Editor</h2>
+<p>Edit MSRP and Secondary separately for each bottle, or select bottles to apply a value or an adjustment. Your location information and all other bottle details will stay unchanged.</p>
+<div class="bulk-toolbar"><label>Search bottles<input id="priceSearch" type="search" placeholder="Brand, name, year, location…" oninput="renderBulkPriceEditor()"></label>
+<label>Filter by location<select id="priceFilter" onchange="renderBulkPriceEditor()"><option value="">All locations</option></select></label></div>
+<div class="bulk-action-row"><label style="display:flex;align-items:center;gap:9px"><input id="priceSelectAll" type="checkbox" style="width:19px" onchange="priceSelectVisible(this.checked)"> Select all shown</label>
+<button class="alt" onclick="priceClearSelection()">Clear selection</button><p class="bulk-muted" id="priceCount">0 shown</p></div>
+<div class="price-bulk-controls"><label>Price field<select id="priceField"><option value="msrp">MSRP</option><option value="secondary">Secondary</option></select></label>
+<label>Bulk action<select id="priceOperation"><option value="set">Set exact price</option><option value="add">Increase by $</option><option value="subtract">Decrease by $</option><option value="percentUp">Increase by %</option><option value="percentDown">Decrease by %</option></select></label>
+<label>Amount<input id="priceAmount" type="number" min="0" step="0.01" placeholder="Amount, e.g. 10.00"></label><button onclick="priceApplySelected()">Apply to selected</button></div>
+<p class="bulk-muted">Blank individual inputs mean no change. An explicit $0.00 is permitted, but must be confirmed before saving. Percentage and dollar adjustments skip bottles without an existing price.</p>
+<div class="bulk-table-wrap"><table class="bulk-table price-table"><thead><tr><th>Select</th><th>Bottle</th><th>Current MSRP</th><th>New MSRP</th><th>Current Secondary</th><th>New Secondary</th></tr></thead><tbody id="priceRows"></tbody></table></div>
+<div id="priceStatus" class="bulk-status" role="status" aria-live="polite"></div>
+<div class="row"><button id="pricePreviewButton" onclick="pricePreview()" disabled>Preview price changes</button><button class="alt" onclick="priceDiscard()">Discard unsaved edits</button><button class="alt" onclick="tab('collection')">Back to Collection</button></div>
+<div id="pricePreview" class="bulk-preview" hidden><h3>Preview price changes</h3><p id="pricePreviewCount"></p>
+<div class="bulk-table-wrap"><table class="bulk-table"><thead><tr><th>Bottle</th><th>Field</th><th>Current</th><th>New</th></tr></thead><tbody id="pricePreviewRows"></tbody></table></div>
+<p>Only the MSRP and Secondary fields listed above will be changed. Changes save locally and are queued for Google Drive synchronization when connected; existing Drive conflict protections still apply.</p>
+<div class="row"><button onclick="priceSave()">Save price changes</button><button class="alt" onclick="pricePreviewOpen=false;renderBulkPriceEditor()">Continue editing</button></div></div>
 </section><section id="edit" hidden><h2 id="editTitle">Add bottle</h2><form id="form" novalidate><div class="status" id="formMsg" role="status"></div><label>Search starter catalog</label><input id="lookup" placeholder="Stagg, Weller, Four Roses..." oninput="suggest()"><div id="suggestions" class="suggest" hidden></div><label>Brand *</label><input id="brand" required><label>Expression / batch *</label><input id="name" required><div class="grid"><div><label>Release year</label><input id="year" type="number" min="1900" max="2100"></div><div><label>Proof</label><input id="proof" type="number" min="0" max="250" step="0.1"></div><div><label>Size (ml)</label><input id="size" type="number" min="1" max="10000" placeholder="750"></div><div><label>Quantity</label><input id="qty" type="number" min="1" max="10000" step="1" value="1"></div><div><label>Status</label><select id="status"><option>Sealed</option><option>Opened</option><option>Empty</option><option>Wishlist</option></select></div><div><label>Purchase price / bottle</label><input id="purchase" type="number" min="0" step="0.01"></div><div><label>MSRP</label><input id="msrp" type="number" min="0" step="0.01"></div><div><label>Location in collection</label><select id="location"><option value="">Not set</option><option value="Barrel">Barrel</option><option value="Cabinet">Cabinet</option><option value="Open">Open</option></select></div><div><label>Secondary estimate</label><input id="secondary" type="number" min="0" step="0.01">  
 </div><div><label>My override</label><input id="override" type="number" min="0" step="0.01"></div><div><label>Price source</label><input id="source"></div><div><label>Price checked</label><input id="asof" type="date"></div></div><label>Purchase location</label><input id="store"><label>Notes</label><textarea id="notes" rows="3"></textarea><div class="row"><button type="submit">Save Bottle</button><button type="button" class="alt" onclick="tab('collection')">Cancel</button></div></form></section><section id="pricing" hidden><h2>Price update center</h2><div class="notice"><b>Free offline mode.</b> Import an authorized pricing CSV, review exact matches, and approve changes. No live BAXUS or other service is connected. Do not import scraped or unauthorized data.</div><h3>1. Prepare prices</h3><p>Use the sample CSV format. Required columns: <b>brand,name</b>. Optional: <b>year,proof,size,msrp,retail,secondary,source,asof</b>. Leave unknown prices blank. Use USD per bottle.</p><div class="row"><button class="alt" onclick="template()">Download CSV Template</button><button class="alt" onclick="exportPrices()">Export Current Price Sheet</button></div><label>2. Import pricing CSV</label><input id="priceFile" type="file" accept=".csv,text/csv" onchange="loadPrices(event)"><div id="importStatus" class="status" aria-live="polite"></div><h3>3. Review and approve</h3><p>Matching requires the same brand and expression, and matching release details when provided. Ambiguous entries are excluded automatically.</p><div id="review"></div><div class="row"><button id="apply" onclick="applyPrices()" disabled>Apply Selected Updates</button><button class="alt" onclick="clearReview()">Clear Review</button></div><h3>Unpriced or stale bottles</h3><div id="stale"></div></section><section id="history" hidden><h2>Collection snapshots</h2><button onclick="snapshot()">Save Snapshot</button><div id="snapshots"></div><h2>Inventory transactions</h2><div id="transactions"></div><h2>Price change log</h2><div id="changes"></div></section><section id="backup" hidden><h2>Backup & restore</h2><p>All data stays in this browser. Back up regularly. You can import v1, v2, or v3 JSON backups.</p><div class="row"><button onclick="backup()">Export JSON Backup</button><button class="alt" onclick="exportCollection()">Export Collection CSV</button></div><label>Import JSON backup</label><input type="file" accept=".json,application/json" onchange="restore(event)"><p>Restoring replaces current data after confirmation.</p></section><section id="inventoryImport" hidden><h2>Inventory import    V6.5</h2><div class="notice"><b>Backup first.</b> Imports are reviewed before saving. Your existing bottles, prices, and history are preserved. Exact existing entries are skipped by default to prevent accidental double-counting.</div><div class="row"><button onclick="loadBuiltInInventory()">Load Alex's 149-row inventory</button><button class="alt" onclick="backup()">Download backup first</button></div><label>Or upload an inventory CSV</label><input id="inventoryFile" type="file" accept=".csv,text/csv" onchange="loadInventoryCSV(event)"><p>For Excel files, use <b>Save As     CSV UTF-8</b>. One bottle per row works, including files without a header. Also supports columns named bottle/name, brand, expression, quantity/qty, year, proof, size, status, purchase, notes. No external services are used.</p><div id="invStatus" class="status" aria-live="polite"></div><div id="invActions" hidden><div class="row"><button class="alt" onclick="toggleInventory(true)">Select new bottles</button><button class="alt" onclick="toggleInventory(false)">Clear selection</button><button onclick="applyInventory()" id="invApply">Import selected</button></div><div class="muted">Each preview row is a distinct bottle description. Repeated identical rows become quantity. Review expressions, proofs and barrel picks before importing. Existing matches are unchecked by default.</div><div id="invPreview"></div></div></section><section id="removal" hidden><h2>Remove bottle</h2><div id="removeName" class="notice"></div><label>Reason</label><select id="removeReason" onchange="$('saleField').hidden=this.value!=='Sold'"><option>Consumed</option><option>Traded</option><option>Sold</option><option>Delete (mistake)</option></select><label>Quantity</label><input id="removeQty" type="number" min="1" step="1"><div id="saleField" hidden><label>Total sale proceeds ($, optional)</label><input id="removeSale" type="number" min="0" step=".01"></div><label>Notes</label><textarea id="removeNotes"></textarea><div class="row"><button onclick="confirmRemoval()">Confirm</button><button class="alt" onclick="tab('collection')">Cancel</button></div></section>  
 <section id="sync" hidden><h2>Google Drive synchronization</h2><div class="notice">Requires HTTPS hosting (such as GitHub Pages), a Google Cloud OAuth Web Client ID, and an authorized JavaScript origin. Google Drive stores a private app-data JSON file. Do not edit the collection on two offline devices simultaneously.</div><label>Google OAuth Web Client ID</label><input id="googleClient" placeholder="123456789-....apps.googleusercontent.com"><div class="row"><button onclick="connectGoogle()">Connect Google Drive</button><button class="alt" onclick="disconnectGoogle()">Disconnect</button><button class="alt" onclick="syncNow()">Sync now</button></div><p id="syncState" role="status" aria-live="polite">Not connected</p><p>On first connection, if Google Drive already contains a collection, it will be downloaded only after your confirmation. Otherwise your local collection becomes the initial cloud copy. Updates are saved automatically while connected. When a conflict is detected, automatic upload stops until you resolve it.</p><div id="syncConflict" hidden class="notice"><b>Sync conflict</b><p>Google Drive changed since this device last synchronized. Download the remote copy, or explicitly replace it with this device's collection. Export a backup first.</p><button onclick="resolveRemote()">Use Drive copy</button><button class="alt" onclick="resolveLocal()">Replace Drive copy</button></div><p class="muted">Offline changes remain locally saved and are uploaded when you reconnect, provided the Drive copy has not changed. Google authorization may need to be renewed when its access token expires.</p></section><section id="tasting" hidden><h2 id="tastingTitle">     Record a tasting</h2><p id="tastingBottle" class="notice"></p><form id="tastingForm" onsubmit="saveTasting(event)"><label>Date</label><input type="date" id="tastingDate" required><label>Appearance</label><input id="tastingAppearance" maxlength="200" placeholder="Amber, copper, dark mahogany..."><div class="taste-fields"><fieldset class="taste-group"><legend>Nose</legend><div class="taste-chips"><label class="taste-chip"><input type="checkbox" name="noseFlavor" value="Vanilla"><span>Vanilla</span></label><label class="taste-chip"><input type="checkbox" name="noseFlavor" value="Caramel"><span>Caramel</span></label><label class="taste-chip"><input type="checkbox" name="noseFlavor" value="Oak"><span>Oak</span></label><label class="taste-chip"><input type="checkbox" name="noseFlavor" value="Cherry"><span>Cherry</span></label><label class="taste-chip"><input type="checkbox" name="noseFlavor" value="Cinnamon"><span>Cinnamon</span></label><label class="taste-chip"><input type="checkbox" name="noseFlavor" value="Honey"><span>Honey</span></label><label class="taste-chip"><input type="checkbox" name="noseFlavor" value="Tobacco"><span>Tobacco</span></label><label class="taste-chip"><input type="checkbox" name="noseFlavor" value="Leather"><span>Leather</span></label><label class="taste-chip"><input type="checkbox" name="noseFlavor" value="Ethanol"><span>Ethanol</span></label><label class="taste-chip"><input type="checkbox" name="noseFlavor" value="Floral"><span>Floral</span></label><label class="taste-chip"><input type="checkbox" name="noseFlavor" value="Nutty"><span>Nutty</span></label><label class="taste-chip"><input type="checkbox" name="noseFlavor" value="Citrus"><span>Citrus</span></label></div><label>Nose observations</label><textarea id="tastingNose" rows="2" placeholder="Your own impressions..."></textarea><label>Nose rating (optional, 1   10)</label><input id="tastingNoseRating" type="number" min="1" max="10" step="0.5" placeholder="Optional"></fieldset><fieldset class="taste-group"><legend>Palate</legend><div class="taste-chips"><label class="taste-chip"><input type="checkbox" name="palateFlavor" value="Brown Sugar"><span>Brown Sugar</span></label><label class="taste-chip"><input type="checkbox" name="palateFlavor" value="Dark Chocolate"><span>Dark Chocolate</span></label><label class="taste-chip"><input type="checkbox" name="palateFlavor" value="Baking Spice"><span>Baking Spice</span></label><label class="taste-chip"><input type="checkbox" name="palateFlavor" value="Toffee"><span>Toffee</span></label><label class="taste-chip"><input type="checkbox" name="palateFlavor" value="Maple"><span>Maple</span></label><label class="taste-chip"><input type="checkbox" name="palateFlavor" value="Dark Fruit"><span>Dark Fruit</span></label><label class="taste-chip"><input type="checkbox" name="palateFlavor" value="Citrus"><span>Citrus</span></label><label class="taste-chip"><input type="checkbox" name="palateFlavor" value="Pepper"><span>Pepper</span></label><label class="taste-chip"><input type="checkbox" name="palateFlavor" value="Caramel"><span>Caramel</span></label><label class="taste-chip"><input type="checkbox" name="palateFlavor" value="Vanilla"><span>Vanilla</span></label><label class="taste-chip"><input type="checkbox" name="palateFlavor" value="Oak"><span>Oak</span></label></div><label>Palate observations</label><textarea id="tastingPalate" rows="2" placeholder="Your own impressions..."></textarea><label>Palate rating (optional, 1   10)</label><input id="tastingPalateRating" type="number" min="1" max="10" step="0.5" placeholder="Optional"></fieldset><fieldset class="taste-group"><legend>Finish</legend><div class="taste-chips"><label class="taste-chip"><input type="checkbox" name="finishFlavor" value="Short"><span>Short</span></label><label class="taste-chip"><input type="checkbox" name="finishFlavor" value="Medium"><span>Medium</span></label><label class="taste-chip"><input type="checkbox" name="finishFlavor" value="Long"><span>Long</span></label><label class="taste-chip"><input type="checkbox" name="finishFlavor" value="Dry"><span>Dry</span></label><label class="taste-chip"><input type="checkbox" name="finishFlavor" value="Sweet"><span>Sweet</span></label><label class="taste-chip"><input type="checkbox" name="finishFlavor" value="Spicy"><span>Spicy</span></label><label class="taste-chip"><input type="checkbox" name="finishFlavor" value="Oaky"><span>Oaky</span></label><label class="taste-chip"><input type="checkbox" name="finishFlavor" value="Warming"><span>Warming</span></label><label class="taste-chip"><input type="checkbox" name="finishFlavor" value="Smooth"><span>Smooth</span></label><label class="taste-chip"><input type="checkbox" name="finishFlavor" value="Lingering"><span>Lingering</span></label></div><label>Finish observations</label><textarea id="tastingFinish" rows="2" placeholder="Your own impressions..."></textarea><label>Finish rating (optional, 1   10)</label><input id="tastingFinishRating" type="number" min="1" max="10" step="0.5" placeholder="Optional"></fieldset></div><label>Overall rating (1   10, half points)</label><input id="tastingOverall" type="number" min="1" max="10" step="0.5" required><label>Would you buy again?</label><select id="tastingBuy"><option value="">Not sure</option><option value="Yes">Yes</option><option value="No">No</option></select><label>Additional notes</label><textarea id="tastingNotes" rows="4" placeholder="Context, water added, comparisons, impressions..."></textarea><div class="row"><button type="submit">Save Tasting</button><button type="button" class="alt" onclick="openJournal()">Cancel</button></div><p id="tastingError" class="status" role="alert"></p></form></section>  
@@ -118,7 +153,22 @@ main>section>h2:first-child{margin-top:8px}
 <div id="vaultNav" class="vault-nav">
   <div id="vaultNavPanel" class="vault-nav-panel" hidden>
     <div class="vault-nav-heading"><span>Navigate Bourbon Vault</span><span class="vault-nav-hint">Choose a page</span></div>
-    <nav aria-label="Main pages"><button onclick="tab('home')">Dashboard</button><button onclick="tab('collection')">Collection</button><button onclick="openBulkLocationEditor()">Bulk Edit Locations</button><button onclick="newBottle()">+ Add Bottle</button><button onclick="tab('pricing')">Price Updates</button><button onclick="tab('inventoryImport')">Import Inventory</button><button onclick="tab('history')">History</button><button onclick="openJournal()">     Tasting Journal</button><button onclick="openBlindEvents()">     Group Blind Tasting</button><button onclick="tab('backup')">Backup</button><button onclick="tab('sync')">    Google Sync</button><button onclick="tab('firebaseSetup')">     QR Setup</button></nav>
+    <nav aria-label="Main pages">
+<button data-nav-section="home" onclick="tab('home')">Dashboard</button>
+<button data-nav-section="collection" onclick="tab('collection')">Collection</button>
+<div class="vault-nav-group"><button type="button" id="vaultBulkToggle" aria-controls="vaultBulkOptions" aria-expanded="false">Bulk Change ▸</button>
+<div id="vaultBulkOptions" class="vault-nav-submenu" hidden>
+<button data-nav-section="bulkLocations" onclick="openBulkLocationEditor()">Bulk Location Editor</button>
+<button data-nav-section="bulkPrices" onclick="openBulkPriceEditor()">Bulk Price Editor</button></div></div>
+<button data-nav-section="edit" onclick="newBottle()">+ Add Bottle</button>
+<button data-nav-section="pricing" onclick="tab('pricing')">Price Updates</button>
+<button data-nav-section="inventoryImport" onclick="tab('inventoryImport')">Import Inventory</button>
+<button data-nav-section="history" onclick="tab('history')">History</button>
+<button data-nav-section="journal" onclick="openJournal()">Tasting Journal</button>
+<button data-nav-section="blindEvents" onclick="openBlindEvents()">Group Blind Tasting</button>
+<button data-nav-section="backup" onclick="tab('backup')">Backup</button>
+<button data-nav-section="sync" onclick="tab('sync')">Google Sync</button>
+<button data-nav-section="firebaseSetup" onclick="tab('firebaseSetup')">QR Setup</button></nav>
   </div>
   <button id="vaultNavToggle" class="vault-nav-toggle" type="button" aria-label="Open navigation menu" aria-controls="vaultNavPanel" aria-expanded="false"><span class="vault-nav-glyph" aria-hidden="true">☰</span><span class="vault-nav-label">Menu</span></button>
 </div>
@@ -408,6 +458,151 @@ function renderBulkEditor(){
   $('bulkStatus').textContent=bulkPreviewOpen?'Review the changes below, then select Save location changes.':'Edits are staged only. Nothing changes in your collection until you preview and save.';
 }
 
+
+/* Bulk Price Editor: independent from the working location editor. No price edits are committed until preview + save. */
+const bulkPriceFields=['msrp','secondary'];
+let priceSelected=new Set(),priceDraft=new Map(),priceOriginal=new Map(),priceViewIds=[],pricePreviewOpen=false;
+function priceSnapshot(){return new Map(bottles.map(b=>[b.id,{msrp:b.msrp??null,secondary:b.secondary??null}]))}
+function openBulkPriceEditor(){
+  priceSelected=new Set();priceDraft=new Map();priceOriginal=priceSnapshot();pricePreviewOpen=false;
+  $('priceSearch').value='';$('priceFilter').value='';$('priceAmount').value='';
+  $('priceField').value='msrp';$('priceOperation').value='set';
+  tab('bulkPrices');renderBulkPriceEditor();
+}
+function priceVisible(){
+  const q=$('priceSearch').value.trim().toLowerCase(),filter=$('priceFilter').value;
+  return bottles.filter(b=>(!filter||(filter==='__BV_UNSET__'?!b.location:String(b.location||'')===filter))&&
+    (!q||(b.brand+' '+b.name+' '+(b.year||'')+' '+(b.location||'')+' '+(b.status||'')).toLowerCase().includes(q)))
+    .slice().sort((a,b)=>(a.brand+' '+a.name).localeCompare(b.brand+' '+b.name));
+}
+function priceEqual(a,b){return (a??null)===(b??null)}
+function priceValue(b,field){return priceDraft.get(b.id)?.[field]??b[field]??null}
+function priceStage(id,field,value){
+  if(!bulkPriceFields.includes(field))return;
+  const b=bottles.find(x=>x.id===id);if(!b)return;
+  const draft={...(priceDraft.get(id)||{})};
+  if(value===null||priceEqual(value,b[field]))delete draft[field];else draft[field]=value;
+  if(Object.keys(draft).length)priceDraft.set(id,draft);else priceDraft.delete(id);
+  pricePreviewOpen=false;
+}
+function priceChangeRow(index,field,raw){
+  const id=priceViewIds[index];if(id===undefined||!bulkPriceFields.includes(field))return;
+  const text=String(raw).trim();
+  if(text===''){priceStage(id,field,null);renderBulkPriceEditor();return}
+  const n=Number(text);
+  if(!Number.isFinite(n)||n<0||!/^\d+(?:\.\d{1,2})?$/.test(text)){
+    priceMessage('Enter a valid, non-negative amount with at most two decimal places. The invalid edit was not staged.');return;
+  }
+  priceStage(id,field,n);renderBulkPriceEditor();
+}
+function priceToggleRow(index,checked){const id=priceViewIds[index];if(id===undefined)return;
+  if(checked)priceSelected.add(id);else priceSelected.delete(id);
+  pricePreviewOpen=false;renderBulkPriceEditor();
+}
+function priceSelectVisible(checked){priceVisible().forEach(b=>checked?priceSelected.add(b.id):priceSelected.delete(b.id));pricePreviewOpen=false;renderBulkPriceEditor()}
+function priceClearSelection(){priceSelected.clear();pricePreviewOpen=false;renderBulkPriceEditor()}
+function priceMessage(text){$('priceStatus').textContent=text}
+function priceApplySelected(){
+  const field=$('priceField').value,op=$('priceOperation').value,raw=$('priceAmount').value.trim();
+  if(!bulkPriceFields.includes(field)||!['set','add','subtract','percentUp','percentDown'].includes(op))return;
+  const amount=Number(raw);
+  if(!raw||!Number.isFinite(amount)||amount<0||!/^\d+(?:\.\d{1,2})?$/.test(raw)){
+    priceMessage('Enter a non-negative amount with at most two decimal places.');return;
+  }
+  if(!priceSelected.size){priceMessage('Select at least one bottle.');return}
+  let staged=0,skipped=0,invalid=0;
+  for(const b of bottles){
+    if(!priceSelected.has(b.id))continue;
+    const base=priceValue(b,field);
+    if(op!=='set'&&(base===null||base===undefined)){skipped++;continue}
+    const result=op==='set'?amount:op==='add'?base+amount:op==='subtract'?base-amount:op==='percentUp'?base*(1+amount/100):base*(1-amount/100);
+    if(!Number.isFinite(result)||result<0){invalid++;continue}
+    priceStage(b.id,field,Math.round((result+Number.EPSILON)*100)/100);staged++;
+  }
+  renderBulkPriceEditor();
+  priceMessage('Applied to '+staged+' selected bottle(s); '+priceChanges().length+' pending price field change(s).'+
+    (skipped?' '+skipped+' lacked an existing price and were skipped.':'')+
+    (invalid?' '+invalid+' would have become negative/invalid and were skipped.':'')+' Preview before saving.');
+}
+function priceConflict(){
+  return [...priceDraft].some(([id,fields])=>{
+    const b=bottles.find(x=>x.id===id),original=priceOriginal.get(id);
+    return !b||!original||Object.keys(fields).some(field=>!priceEqual(b[field],original[field]));
+  });
+}
+function priceChanges(){
+  const rows=[];
+  for(const b of bottles)for(const field of bulkPriceFields){
+    const staged=priceDraft.get(b.id);
+    if(staged&&Object.prototype.hasOwnProperty.call(staged,field)&&!priceEqual(staged[field],b[field]))
+      rows.push({b,field,from:b[field]??null,to:staged[field]});
+  }
+  return rows;
+}
+function pricePreview(){
+  if(priceConflict()){
+    pricePreviewOpen=false;renderBulkPriceEditor();priceMessage('Some bottle prices have changed since opening this editor, possibly via Google Drive. Discard edits and reopen to avoid overwriting them.');return;
+  }
+  if(!priceChanges().length){priceMessage('No price changes to preview.');return}
+  pricePreviewOpen=true;renderBulkPriceEditor();$('pricePreview').scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+function priceDiscard(){
+  priceDraft.clear();priceSelected.clear();pricePreviewOpen=false;priceOriginal=priceSnapshot();
+  renderBulkPriceEditor();priceMessage('All unsaved price changes discarded.');
+}
+function priceSave(){
+  if(!pricePreviewOpen){priceMessage('Preview changes before saving.');return}
+  if(priceConflict()){
+    pricePreviewOpen=false;renderBulkPriceEditor();priceMessage('Bottle prices changed elsewhere. Discard edits and reopen.');return;
+  }
+  const changes=priceChanges();if(!changes.length){priceMessage('No price changes to save.');return}
+  if(changes.some(c=>c.to===0)&&!confirm('One or more prices will be set to $0.00. Save these zero-dollar values?'))return;
+  const before=bottles,byId=new Map();
+  for(const {b,field,to} of changes){const patch=byId.get(b.id)||{};patch[field]=to;byId.set(b.id,patch)}
+  // Copy existing bottle records, modifying only the explicitly changed MSRP and/or Secondary fields.
+  bottles=bottles.map(b=>byId.has(b.id)?{...b,...byId.get(b.id)}:b);
+  if(!persist()){bottles=before;priceMessage('Save failed; no price changes were committed.');return}
+  const count=changes.length,bottleCount=byId.size;
+  priceDraft.clear();priceSelected.clear();pricePreviewOpen=false;priceOriginal=priceSnapshot();
+  render();renderBulkPriceEditor();
+  priceMessage('Saved '+count+' price field change(s) across '+bottleCount+' bottle(s). Google Drive sync will run automatically when connected.');
+  showToast('Saved '+count+' price change(s)');
+}
+function renderBulkPriceEditor(){
+  if(!$('bulkPrices')||$('bulkPrices').hidden)return;
+  const shown=priceVisible();priceViewIds=shown.map(b=>b.id);
+  const distinct=[...new Set(bottles.map(b=>String(b.location||'')))].sort(),filter=$('priceFilter'),was=filter.value;
+  filter.innerHTML='<option value="">All locations</option>'+distinct.map(loc=>
+    '<option value="'+esc(loc||'__BV_UNSET__')+'">'+esc(loc||'Not set')+'</option>').join('');
+  filter.value=distinct.some(loc=>(loc||'__BV_UNSET__')===was)?was:'';
+  const allChecked=shown.length>0&&shown.every(b=>priceSelected.has(b.id));
+  $('priceSelectAll').checked=allChecked;
+  $('priceSelectAll').indeterminate=!allChecked&&shown.some(b=>priceSelected.has(b.id));
+  $('priceCount').textContent=shown.length+' shown / '+bottles.length+' total · '+priceSelected.size+' selected · '+priceChanges().length+' staged field(s)';
+  $('priceRows').innerHTML=shown.map((b,i)=>{
+    const draft=priceDraft.get(b.id)||{},dirty=Object.keys(draft).length>0;
+    const cell=field=>{
+      const isDirty=Object.prototype.hasOwnProperty.call(draft,field);
+      return '<td><div class="price-edit"><input type="number" min="0" step="0.01" placeholder="No change" aria-label="New '+
+        (field==='msrp'?'MSRP':'Secondary')+' for '+esc(b.brand+' '+b.name)+'" value="'+(isDirty?esc(draft[field]):'')+'" onchange="priceChangeRow('+i+',&quot;'+field+'&quot;,this.value)">'+
+        (isDirty?'<small class="bulk-changed">Pending: '+cash(draft[field])+'</small>':'<small>Leave blank to keep current</small>')+'</div></td>';
+    };
+    return '<tr'+(dirty?' class="bulk-dirty"':'')+'><td><input type="checkbox" aria-label="Select '+esc(b.brand+' '+b.name)+
+      '" onchange="priceToggleRow('+i+',this.checked)" '+(priceSelected.has(b.id)?'checked':'')+'></td>'+
+      '<td><b>'+esc(b.brand+' '+b.name)+'</b><small class="bulk-details">'+esc(b.status||'')+' · '+b.qty+' bottle(s)</small></td>'+
+      '<td class="price-current">'+cash(b.msrp??null)+'</td>'+cell('msrp')+
+      '<td class="price-current">'+cash(b.secondary??null)+'</td>'+cell('secondary')+'</tr>';
+  }).join('')||'<tr><td colspan="6">No bottles match the search or filter.</td></tr>';
+  const changes=priceChanges();$('pricePreviewButton').disabled=!changes.length;
+  $('pricePreview').hidden=!pricePreviewOpen;
+  if(pricePreviewOpen){
+    $('pricePreviewCount').textContent=changes.length+' price field change(s) across '+new Set(changes.map(x=>x.b.id)).size+' bottle(s).';
+    $('pricePreviewRows').innerHTML=changes.map(x=>'<tr><td>'+esc(x.b.brand+' '+x.b.name)+'</td><td>'+
+      (x.field==='msrp'?'MSRP':'Secondary')+'</td><td>'+cash(x.from)+'</td><td>'+cash(x.to)+'</td></tr>').join('');
+  }
+  priceMessage(pricePreviewOpen?'Review the price changes below, then select Save price changes.':'Edits are staged only. Nothing changes until you preview and save.');
+}
+
 init();tab('home');</script><script type="module">  
 import {initializeApp} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js';  
 import {getAuth,GoogleAuthProvider,signInWithPopup,signInAnonymously,signOut,onAuthStateChanged} from 'https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js';  
@@ -624,9 +819,14 @@ try{
   const root=document.getElementById('vaultNav');
   const toggle=document.getElementById('vaultNavToggle');
   const panel=document.getElementById('vaultNavPanel');
-  const buttons=[...panel.querySelectorAll('nav button')];
-  const sectionIds=['home','collection','bulkLocations','edit','pricing','inventoryImport','history','journal','blindEvents','backup','sync','firebaseSetup'];
-  buttons.forEach((button,index)=>{button.dataset.navSection=sectionIds[index];});
+  const buttons=[...panel.querySelectorAll('nav button[data-nav-section]')];
+  const bulkToggle=document.getElementById('vaultBulkToggle');
+  const bulkOptions=document.getElementById('vaultBulkOptions');
+  function collapseBulk(){bulkOptions.hidden=true;bulkToggle.setAttribute('aria-expanded','false');bulkToggle.textContent='Bulk Change ▸';}
+  bulkToggle.addEventListener('click',()=>{
+    const expand=bulkOptions.hidden;bulkOptions.hidden=!expand;bulkToggle.setAttribute('aria-expanded',String(expand));
+    bulkToggle.textContent=expand?'Bulk Change ▾':'Bulk Change ▸';
+  });
   const alias={tasting:'journal',blindSetup:'blindEvents',blindHost:'blindEvents',blindHostKey:'blindEvents',blindScore:'blindEvents',blindResults:'blindEvents',removal:'collection'};
   function open(){
     panel.hidden=false;
@@ -636,6 +836,7 @@ try{
     toggle.querySelector('.vault-nav-label').textContent='Close';
   }
   function close(restoreFocus=false){
+    collapseBulk();
     if(panel.hidden)return;
     panel.hidden=true;
     toggle.setAttribute('aria-expanded','false');
@@ -647,6 +848,7 @@ try{
   function highlight(){
     const shown=[...document.querySelectorAll('main section')].find(section=>!section.hidden);
     const active=alias[shown?.id]||shown?.id;
+    bulkToggle.classList.toggle('vault-nav-active',active==='bulkLocations'||active==='bulkPrices');
     buttons.forEach(button=>{
       const selected=button.dataset.navSection===active;
       button.classList.toggle('vault-nav-active',selected);
@@ -656,7 +858,8 @@ try{
   }
   toggle.addEventListener('click',()=>panel.hidden?open():close());
   panel.querySelector('nav').addEventListener('click',event=>{
-    if(event.target.closest('button')){close();highlight();}
+    const button=event.target.closest('button');
+    if(button&&button!==bulkToggle){close();highlight();}
   });
   document.addEventListener('pointerdown',event=>{if(!root.contains(event.target))close();});
   document.addEventListener('keydown',event=>{
