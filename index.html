@@ -149,7 +149,7 @@ main>section>h2:first-child{margin-top:8px}
 <section id="blindHost" hidden><h2 id="blindHostTitle">Group Blind Tasting</h2><div id="blindHostInfo" class="notice"></div><div id="blindHostActions" class="row"></div><div id="blindHostProgress"></div><p class="muted">Participants score only anonymous samples. Keep the host screen private.</p></section>  
 <section id="blindHostKey" hidden><h2>     Host Sample Key</h2><p class="notice">HOST ONLY: This screen reveals which bourbon belongs to each sample letter. Hide it before passing the device to participants.</p><div id="blindHostKeyTitle"></div><div id="blindHostKeyList"></div><div class="row"><button onclick="hideBlindHostKey()">Hide Key & Return to Host</button></div></section>  
 <section id="blindScore" hidden><h2 id="blindScoreTitle">Blind tasting</h2><p class="notice" id="blindScoreInfo"></p><div id="blindScoreInputs"></div><div class="row"><button onclick="submitBlindScores()">Submit Ratings</button><button class="alt" onclick="cancelBlindScores()">Cancel</button></div><p id="blindScoreError" class="status" role="alert"></p></section>  
-<section id="blindResults" hidden><h2>     Group Blind Tasting Results</h2><div id="blindWinner"></div><div id="blindResultsList"></div><div class="row"><button onclick="openBlindEvents()">All Events</button><button class="alt" onclick="showBlindHost()">Event Details</button></div></section><section id="firebaseSetup" hidden><div class="notice"><h3>V7.2 iPhone Firebase Read Test</h3><p>Read-only verification of your uploaded private snapshot. Does not change any local or cloud data.</p><button type="button" onclick="firebaseReadVaultSnapshot()">Read Private Collection Summary</button><p id="v72ReadStatus" role="status" aria-live="polite">Not checked.</p><button type="button" onclick="firebaseCompareVault()">Compare Local vs Firebase Data</button><pre id="v72CompareStatus" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere">Not compared.</pre><button type="button" onclick="firebaseInspectDifferences()">Inspect Differences (Read Only)</button><pre id="v72DetailStatus" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere">Not inspected.</pre><hr><h3>Restore Verified Firebase Baseline (this device only)</h3><p>This replaces this browser's local collection with the laptop-approved Firebase snapshot. It does not alter Firebase or Google Drive. Use only on your iPhone after exporting a JSON backup.</p><label><input type="checkbox" id="v72BackupConfirmed"> I saved a separate JSON backup of this device.</label><button type="button" onclick="firebaseRestoreVerifiedSnapshot()">Restore Firebase Snapshot to This Device</button><p id="v72RestoreStatus" role="status" aria-live="polite">Not restored.</p><hr><h3>V7.2 Automatic Sync: Laptop Pilot</h3><p>Start on your laptop only. This initializes a versioned live Firebase record from the verified snapshot and enables guarded automatic uploads. Do not enable on your iPhone yet.</p><button type="button" onclick="firebaseEnablePilot()">Enable Laptop Auto Sync Pilot</button><button type="button" onclick="firebaseDisablePilot()">Pause Auto Sync</button><p id="v72SyncStatus" role="status" aria-live="polite">Auto sync off</p><hr><h3>iPhone Live Download Test</h3><p>On iPhone only: preview the latest live Firebase revision, then explicitly download it. Automatic iPhone sync remains off.</p><button type="button" onclick="firebasePreviewLiveDownload()">Preview Live Cloud Revision</button><label><input type="checkbox" id="v72PhoneBackup"> iPhone JSON backup is saved.</label><button type="button" onclick="firebaseApplyLiveDownload()">Download Live Snapshot to This Device</button><p id="v72PhoneStatus" role="status" aria-live="polite">Not checked.</p></div><h2>     QR Tasting Setup</h2><p class="notice">Host access is required to manage QR tasting events. During live voting only participant names and submission counts appear; after closing, review detailed host results before revealing them to guests.</p><div class="card"><b>Firebase project:</b> bourbon-vault-c2a69<p id="fbStatus" role="status" aria-live="polite">Initializing Firebase   </p><div class="row"><button type="button" onclick="firebaseHostLogin()">Sign in as Host with Google</button><button type="button" class="alt" onclick="firebaseHostLogout()">Sign out of Firebase</button></div><div class="row"><button type="button" onclick="firebaseTestFirestore()">Test Firestore Write / Read / Delete</button></div><p id="fbTestStatus" class="status" role="status" aria-live="polite">Not tested</p><p><b>Firebase user ID (UID):</b></p><code id="fbUid">Not signed in</code><p class="muted">Use the Google account that will own the group tasting events. Do not post your UID publicly. The host-only sample key and ballots are protected by the V7.1 Firestore security rules.</p></div><div class="card"><h3>Multi-phone tasting events</h3><p class="muted">Create a private event, then open guest voting. Guests see only sample letters until the reveal.</p><label>Event name</label><input id="qrName" maxlength="100"><label>Date</label><input id="qrDate" type="date"><label>Participants (optional, one per line)</label><textarea id="qrGuests" rows="3"></textarea><label>Bourbons (one per line, 2   12)</label><textarea id="qrBottles" rows="5"></textarea><fieldset class="group-weights"><legend>Score weights (% of overall)</legend><div class="group-weight-grid"><label>Aroma<input id="qrWeightAroma" type="number" min="0" max="100" step="1" value="25" required></label><label>Taste<input id="qrWeightTaste" type="number" min="0" max="100" step="1" value="50" required></label><label>Finish<input id="qrWeightFinish" type="number" min="0" max="100" step="1" value="25" required></label></div><small>Percentages must add up to 100. Saved for this event and locked when voting opens.</small></fieldset><button type="button" onclick="qrCreateEvent()">Create Private QR Event</button><p id="qrMessage" role="status" aria-live="polite"></p><h3>My QR events</h3><label class="qr-archive-toggle"><input id="qrShowArchived" type="checkbox" onchange="qrRefreshEvents()"> Show archived QR events</label><button class="alt" type="button" onclick="qrRefreshEvents()">Refresh events</button><div id="qrEvents"></div><div id="qrHostPanel"></div></div></section><section id="qrGuest" hidden><h2>     Blind Bourbon Tasting</h2><p class="notice" id="qrGuestStatus">Connecting   </p><div id="qrGuestForm" hidden><h3 id="qrGuestTitle"></h3><label>Your name</label><input id="qrGuestName" maxlength="60" autocomplete="name"><div id="qrGuestRatings"></div><button type="button" onclick="qrSubmitScores()">Submit My Ratings</button></div><div id="qrGuestResults"></div></section></main><!-- Floating navigation: original page actions retained, removed from main flow. -->
+<section id="blindResults" hidden><h2>     Group Blind Tasting Results</h2><div id="blindWinner"></div><div id="blindResultsList"></div><div class="row"><button onclick="openBlindEvents()">All Events</button><button class="alt" onclick="showBlindHost()">Event Details</button></div></section><section id="firebaseSetup" hidden><div class="notice"><h3>V7.2 iPhone Firebase Read Test</h3><p>Read-only verification of your uploaded private snapshot. Does not change any local or cloud data.</p><button type="button" onclick="firebaseReadVaultSnapshot()">Read Private Collection Summary</button><p id="v72ReadStatus" role="status" aria-live="polite">Not checked.</p><button type="button" onclick="firebaseCompareVault()">Compare Local vs Firebase Data</button><pre id="v72CompareStatus" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere">Not compared.</pre><button type="button" onclick="firebaseInspectDifferences()">Inspect Differences (Read Only)</button><pre id="v72DetailStatus" role="status" aria-live="polite" style="white-space:pre-wrap;overflow-wrap:anywhere">Not inspected.</pre><hr><h3>Restore Verified Firebase Baseline (this device only)</h3><p>This replaces this browser's local collection with the laptop-approved Firebase snapshot. It does not alter Firebase or Google Drive. Use only on your iPhone after exporting a JSON backup.</p><label><input type="checkbox" id="v72BackupConfirmed"> I saved a separate JSON backup of this device.</label><button type="button" onclick="firebaseRestoreVerifiedSnapshot()">Restore Firebase Snapshot to This Device</button><p id="v72RestoreStatus" role="status" aria-live="polite">Not restored.</p><hr><h3>V7.2 Automatic Two-Way Sync (Beta)</h3><p>Enable on laptop and iPhone using the same Firebase host account. Changes upload automatically and newer cloud revisions download when there are no pending local edits. Conflicts pause sync rather than overwrite data. Keep your JSON backups.</p><button type="button" onclick="firebaseEnablePilot()">Enable Automatic Two-Way Sync</button><button type="button" onclick="firebaseDisablePilot()">Pause Auto Sync</button><p id="v72SyncStatus" role="status" aria-live="polite">Auto sync off</p><hr><h3>Manual Live Download (Recovery)</h3><p>On iPhone only: preview the latest live Firebase revision, then explicitly download it. Automatic iPhone sync remains off.</p><button type="button" onclick="firebasePreviewLiveDownload()">Preview Live Cloud Revision</button><label><input type="checkbox" id="v72PhoneBackup"> iPhone JSON backup is saved.</label><button type="button" onclick="firebaseApplyLiveDownload()">Download Live Snapshot to This Device</button><p id="v72PhoneStatus" role="status" aria-live="polite">Not checked.</p></div><h2>     QR Tasting Setup</h2><p class="notice">Host access is required to manage QR tasting events. During live voting only participant names and submission counts appear; after closing, review detailed host results before revealing them to guests.</p><div class="card"><b>Firebase project:</b> bourbon-vault-c2a69<p id="fbStatus" role="status" aria-live="polite">Initializing Firebase   </p><div class="row"><button type="button" onclick="firebaseHostLogin()">Sign in as Host with Google</button><button type="button" class="alt" onclick="firebaseHostLogout()">Sign out of Firebase</button></div><div class="row"><button type="button" onclick="firebaseTestFirestore()">Test Firestore Write / Read / Delete</button></div><p id="fbTestStatus" class="status" role="status" aria-live="polite">Not tested</p><p><b>Firebase user ID (UID):</b></p><code id="fbUid">Not signed in</code><p class="muted">Use the Google account that will own the group tasting events. Do not post your UID publicly. The host-only sample key and ballots are protected by the V7.1 Firestore security rules.</p></div><div class="card"><h3>Multi-phone tasting events</h3><p class="muted">Create a private event, then open guest voting. Guests see only sample letters until the reveal.</p><label>Event name</label><input id="qrName" maxlength="100"><label>Date</label><input id="qrDate" type="date"><label>Participants (optional, one per line)</label><textarea id="qrGuests" rows="3"></textarea><label>Bourbons (one per line, 2   12)</label><textarea id="qrBottles" rows="5"></textarea><fieldset class="group-weights"><legend>Score weights (% of overall)</legend><div class="group-weight-grid"><label>Aroma<input id="qrWeightAroma" type="number" min="0" max="100" step="1" value="25" required></label><label>Taste<input id="qrWeightTaste" type="number" min="0" max="100" step="1" value="50" required></label><label>Finish<input id="qrWeightFinish" type="number" min="0" max="100" step="1" value="25" required></label></div><small>Percentages must add up to 100. Saved for this event and locked when voting opens.</small></fieldset><button type="button" onclick="qrCreateEvent()">Create Private QR Event</button><p id="qrMessage" role="status" aria-live="polite"></p><h3>My QR events</h3><label class="qr-archive-toggle"><input id="qrShowArchived" type="checkbox" onchange="qrRefreshEvents()"> Show archived QR events</label><button class="alt" type="button" onclick="qrRefreshEvents()">Refresh events</button><div id="qrEvents"></div><div id="qrHostPanel"></div></div></section><section id="qrGuest" hidden><h2>     Blind Bourbon Tasting</h2><p class="notice" id="qrGuestStatus">Connecting   </p><div id="qrGuestForm" hidden><h3 id="qrGuestTitle"></h3><label>Your name</label><input id="qrGuestName" maxlength="60" autocomplete="name"><div id="qrGuestRatings"></div><button type="button" onclick="qrSubmitScores()">Submit My Ratings</button></div><div id="qrGuestResults"></div></section></main><!-- Floating navigation: original page actions retained, removed from main flow. -->
 <div id="vaultNav" class="vault-nav">
   <div id="vaultNavPanel" class="vault-nav-panel" hidden>
     <div class="vault-nav-heading"><span>Navigate Bourbon Vault</span><span class="vault-nav-hint">Choose a page</span></div>
@@ -238,7 +238,7 @@ function queueCloudSave(){cloudDirty=true;if(token&&!cloudConflict){clearTimeout
 async function syncNow(){if(!token){cloudStatus('Not connected. Connect to Google Drive.');return}if(cloudBusy||cloudConflict)return;cloudBusy=true;try{let meta=await driveMetadata();if(!meta){await driveWrite()}else if(cloudVersion===null){cloudId=meta.id;let d=await driveRead();if(confirm('An existing Bourbon Vault collection was found on Drive. Download it to this device? Cancel to keep your local copy and stop synchronization until you choose.')){applyCloud(d);cloudVersion=meta.version;cloudStatus('Downloaded Drive collection')}else{cloudConflict=true;$('syncConflict').hidden=false;cloudStatus('Choose which collection to keep.')}}else if(String(meta.version)!==String(cloudVersion)&&!cloudDirty){applyCloud(await driveRead());cloudVersion=meta.version;cloudStatus('Updated from Google Drive')}else if(String(meta.version)!==String(cloudVersion)){cloudConflict=true;$('syncConflict').hidden=false;cloudStatus('Sync conflict: Drive copy changed. Choose a version.')}else if(cloudDirty){await driveWrite()}else cloudStatus('Up to date    '+new Date().toLocaleTimeString())}catch(e){cloudStatus('Sync error: '+e.message)}finally{cloudBusy=false}}  
 async function resolveRemote(){try{let meta=await driveMetadata();applyCloud(await driveRead());cloudVersion=meta.version;cloudConflict=false;$('syncConflict').hidden=true;cloudStatus('Using Drive copy');}catch(e){cloudStatus(e.message)}}  
 async function resolveLocal(){if(!confirm('Overwrite Drive with this device? Export a backup first.'))return;try{let meta=await driveMetadata();cloudVersion=meta?.version||null;cloudConflict=false;$('syncConflict').hidden=true;await driveWrite()}catch(e){cloudConflict=true;cloudStatus(e.message)}}  
-function connectGoogle(){let id=$('googleClient').value.trim();if(!/^\d+-[a-z0-9-]+\.apps\.googleusercontent\.com$/.test(id)){cloudStatus('Enter a valid Google OAuth Web Client ID.');return}if(!window.google?.accounts?.oauth2){cloudStatus('Google Sign-In library unavailable. Use a hosted HTTPS site and check your connection.');return}if(location.protocol!=='https:'&&location.hostname!=='localhost'){cloudStatus('Host the app at HTTPS before connecting.');return}localStorage.setItem('bourbon-vault-google-client',id);tokenClient=google.accounts.oauth2.initTokenClient({client_id:id,scope:DRIVE_SCOPE,callback:response=>{if(response.error){cloudStatus(response.error);return}token=response.access_token;cloudId=null;cloudVersion=null;cloudConflict=false;$('syncConflict').hidden=true;cloudStatus('Connected. Checking Drive...');syncNow()}});tokenClient.requestAccessToken({prompt:'consent'})}  
+function connectGoogle(){if(window.bvAutoSyncActive){cloudStatus('Pause Firebase auto sync before connecting Google Drive for backup.');return}let id=$('googleClient').value.trim();if(!/^\d+-[a-z0-9-]+\.apps\.googleusercontent\.com$/.test(id)){cloudStatus('Enter a valid Google OAuth Web Client ID.');return}if(!window.google?.accounts?.oauth2){cloudStatus('Google Sign-In library unavailable. Use a hosted HTTPS site and check your connection.');return}if(location.protocol!=='https:'&&location.hostname!=='localhost'){cloudStatus('Host the app at HTTPS before connecting.');return}localStorage.setItem('bourbon-vault-google-client',id);tokenClient=google.accounts.oauth2.initTokenClient({client_id:id,scope:DRIVE_SCOPE,callback:response=>{if(response.error){cloudStatus(response.error);return}token=response.access_token;cloudId=null;cloudVersion=null;cloudConflict=false;$('syncConflict').hidden=true;cloudStatus('Connected. Checking Drive...');syncNow()}});tokenClient.requestAccessToken({prompt:'consent'})}  
 function disconnectGoogle(){token=null;cloudId=null;cloudVersion=null;clearTimeout(cloudTimer);cloudStatus('Disconnected. Local saving continues.')}  
 $('googleClient').value=localStorage.getItem('bourbon-vault-google-client')||'';  
 setInterval(()=>{if(token&&!cloudBusy&&!cloudConflict)syncNow()},60000);  
@@ -768,70 +768,92 @@ try{
   }else status('Local restore complete. '+after.bottles.length+' bottles, '+after.transactions.length+' transactions. Google Drive disconnected. Run Compare Local vs Firebase Data now.');
  }catch(e){status('Restore failed: '+(e.code||e.message)+'. Your separate JSON backup is unchanged.');}
  };
- let v72Pilot=false,v72BaseRevision=0,v72Pending=false,v72Busy=false,v72Timer=null,v72Unsub=null,v72Conflict=false;
+ let v72Pilot=false,v72BaseRevision=0,v72Pending=false,v72Busy=false,v72Timer=null,v72Unsub=null,v72Conflict=false,v72LastJson=null,v72Starting=false;
  const v72Status=msg=>note('v72SyncStatus',msg);
  const v72LiveRef=()=>doc(db,'users',auth.currentUser.uid,'vaultData','liveVault');
  const v72Json=()=>JSON.stringify(window.cloudPayload());
  const v72Bytes=json=>new TextEncoder().encode(json).length;
- window.firebaseDisablePilot=()=>{
-  v72Pilot=false;clearTimeout(v72Timer);v72Unsub?.();v72Unsub=null;
-  v72Status('Auto sync paused. Local saving continues; no Firebase uploads.');
- };
- window.firebaseEnablePilot=async()=>{
-  if(!isHost()){v72Status('Sign in as host first.');return;}
-  if(v72Pilot){v72Status('Auto sync already enabled on this device.');return;}
+ const v72StoreKey='bourbon-vault-v72-last-synced-'+HOST;
+ const v72FlagKey='bourbon-vault-v72-auto-enabled-'+HOST;
+ const v72Canonical=x=>Array.isArray(x)?x.map(v72Canonical):x&&typeof x==='object'?Object.fromEntries(Object.keys(x).sort().map(k=>[k,v72Canonical(x[k])])):x;
+ const v72Same=(a,b)=>JSON.stringify(v72Canonical(a))===JSON.stringify(v72Canonical(b));
+ const v72PayloadSame=(a,b)=>{try{const x=JSON.parse(a),y=JSON.parse(b);return ['bottles','snaps','logs','transactions','tastings','blindEvents'].every(k=>v72Same(x[k]||[],y[k]||[]));}catch(_){return false}};
+ function v72Stop(msg,conflict=false){
+  v72Pilot=false;window.bvAutoSyncActive=false;clearTimeout(v72Timer);v72Unsub?.();v72Unsub=null;
+  if(conflict){v72Conflict=true;localStorage.removeItem(v72FlagKey);}
+  v72Status(msg);
+ }
+ window.firebaseDisablePilot=()=>{localStorage.removeItem(v72FlagKey);v72Stop('Auto sync paused. Local saving continues.');};
+ window.firebaseEnablePilot=async(auto=false)=>{
+  if(!isHost()){if(!auto)v72Status('Sign in as Firebase host first.');return;}
+  if(v72Pilot||v72Starting)return;
+  v72Starting=true;
   try{
-   const initial=await getDoc(doc(db,'users',auth.currentUser.uid,'vaultData','initialSnapshot'));
-   if(!initial.exists()||initial.data().kind!=='initial-vault-snapshot')throw Error('Verified baseline missing');
-   const current=v72Json();
-   if(current!==initial.data().payloadJson){throw Error('Local data differs from verified initial snapshot. Pilot must start from the matching laptop.');}
-   if(v72Bytes(current)>800000)throw Error('Snapshot too large for this pilot');
-   if(!confirm('Enable guarded Firebase auto sync on this LAPTOP only? Google Drive will disconnect. iPhone sync is not enabled yet.'))return;
+   const ref=v72LiveRef(),snap=await getDoc(ref);
+   if(!snap.exists())throw Error('Live Firebase record missing. Keep your backups.');
+   const d=snap.data(),remote=d.payloadJson,local=v72Json();
+   if(typeof remote!=='string'||!Number.isInteger(d.revision)||v72Bytes(remote)>800000)throw Error('Invalid live snapshot');
+   const last=localStorage.getItem(v72StoreKey);
+   const baseline=await getDoc(doc(db,'users',auth.currentUser.uid,'vaultData','initialSnapshot'));
+   const initial=baseline.exists()?baseline.data().payloadJson:null;
+   if(!v72PayloadSame(local,remote)){
+     if((last&&v72PayloadSame(local,last))||(initial&&v72PayloadSame(local,initial))){
+       if(!auto&&!confirm('Download newer Firebase collection before enabling automatic sync? Your saved JSON backup remains separate.'))return;
+       window.disconnectGoogle();window.applyCloud(JSON.parse(remote));
+     }else throw Error('LOCAL/CLOUD CONFLICT. Neither verified baseline nor last synced data matches this device. No changes applied.');
+   }
+   if(!auto&&!confirm('Enable automatic two-way Firebase sync on this device? Google Drive will disconnect and remain a manual backup.'))return;
    window.disconnectGoogle();
-   const ref=v72LiveRef();
-   const revision=await runTransaction(db,async tx=>{
-     const snap=await tx.get(ref);
-     if(snap.exists()){
-       if(snap.data().payloadJson!==current)throw Error('Live Firebase data differs. Pilot blocked to prevent overwrite.');
-       return snap.data().revision;
+   v72BaseRevision=d.revision;v72LastJson=remote;v72Pending=false;v72Busy=false;v72Conflict=false;v72Pilot=true;window.bvAutoSyncActive=true;
+   localStorage.setItem(v72StoreKey,remote);localStorage.setItem(v72FlagKey,'1');
+   v72Status('Synced (revision '+d.revision+'). Two-way auto sync active.');
+   v72Unsub=onSnapshot(ref,snapshot=>{
+     if(!v72Pilot||!snapshot.exists())return;
+     const update=snapshot.data();
+     if(update.revision<=v72BaseRevision)return;
+     if(v72Busy)return; // A transaction in flight will update its own revision.
+     const current=v72Json();
+     if(v72Pending||!v72PayloadSame(current,v72LastJson)){
+       v72Stop('SYNC CONFLICT: Cloud changed while local edits were pending. Both versions preserved. Auto sync paused.',true);return;
      }
-     tx.set(ref,{payloadJson:current,revision:0,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.uid});
-     return 0;
-   });
-   v72BaseRevision=revision;v72Pending=false;v72Conflict=false;v72Pilot=true;
-   v72Status('Synced (revision '+revision+'). Laptop pilot active.');
-   v72Unsub=onSnapshot(ref,snap=>{
-     if(!v72Pilot||!snap.exists())return;
-     const d=snap.data();
-     if(d.revision>v72BaseRevision){
-       v72Conflict=true;v72Pilot=false;clearTimeout(v72Timer);
-       v72Status('CONFLICT: Cloud changed since this device synced. Auto uploads paused. No data overwritten.');
-     }
-   },e=>{v72Pilot=false;v72Status('Sync listener error: '+(e.code||e.message));});
-  }catch(e){v72Status('Pilot not enabled: '+(e.code||e.message));}
+     try{
+       window.applyCloud(JSON.parse(update.payloadJson));
+       v72BaseRevision=update.revision;v72LastJson=update.payloadJson;
+       localStorage.setItem(v72StoreKey,update.payloadJson);
+       v72Status('Updated from Firebase (revision '+update.revision+').');
+     }catch(e){v72Stop('Download error: '+(e.code||e.message),true)}
+   },e=>v72Stop('Listener error: '+(e.code||e.message),true));
+  }catch(e){v72Stop('Auto sync not enabled: '+(e.code||e.message),true);}
+  finally{v72Starting=false;}
  };
  async function v72UploadPending(){
   if(!v72Pilot||v72Busy||v72Conflict||!v72Pending)return;
   v72Busy=true;const json=v72Json();
-  if(v72Bytes(json)>800000){v72Pilot=false;v72Status('Sync paused: collection too large.');v72Busy=false;return;}
+  if(v72Bytes(json)>800000){v72Stop('Sync paused: collection too large.',true);v72Busy=false;return;}
   const expected=v72BaseRevision;
   try{
-   const next=await runTransaction(db,async tx=>{
+   await runTransaction(db,async tx=>{
      const snap=await tx.get(v72LiveRef());
      if(!snap.exists()||snap.data().revision!==expected)throw Error('revision-conflict');
      tx.update(v72LiveRef(),{payloadJson:json,revision:expected+1,updatedAt:serverTimestamp(),updatedBy:auth.currentUser.uid});
-     return expected+1;
    });
-   v72BaseRevision=next;
-   v72Pending=v72Json()!==json;
-   v72Status('Synced (revision '+next+').');
-  }catch(e){v72Conflict=true;v72Pilot=false;v72Status('Sync paused, no overwrite: '+(e.code||e.message)+'. Keep local backup.');}
+   v72BaseRevision=expected+1;v72LastJson=json;
+   localStorage.setItem(v72StoreKey,json);
+   v72Pending=!v72PayloadSame(v72Json(),json);
+   v72Status('Synced (revision '+v72BaseRevision+').');
+  }catch(e){v72Stop('SYNC CONFLICT/ERROR: '+(e.code||e.message)+'. Auto sync paused; no overwrite.',true);}
   finally{v72Busy=false;if(v72Pilot&&v72Pending){clearTimeout(v72Timer);v72Timer=setTimeout(v72UploadPending,1200);}}
  }
  window.addEventListener('bourbon-vault-local-saved',()=>{
   if(!v72Pilot)return;
   v72Pending=true;v72Status('Changes pending...');clearTimeout(v72Timer);v72Timer=setTimeout(v72UploadPending,1200);
  });
+ // Firebase Auth persists across sessions. Resume only when the saved baseline is safe.
+ const v72Resume=setInterval(()=>{
+  if(!auth?.currentUser||!isHost())return;
+  clearInterval(v72Resume);
+  if(localStorage.getItem(v72FlagKey)==='1')window.firebaseEnablePilot(true);
+ },700);
  let v72PhonePreview=null;
  window.firebasePreviewLiveDownload=async()=>{
   const status=msg=>note('v72PhoneStatus',msg);v72PhonePreview=null;
